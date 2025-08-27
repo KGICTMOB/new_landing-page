@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
@@ -29,7 +29,10 @@ export const metadata: Metadata = {
 };
 
 // viewport는 metadata 밖에서 별도로 export
-export const viewport = "width=device-width, initial-scale=1";
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
 
 // RootLayout 정의
 export default function RootLayout({
