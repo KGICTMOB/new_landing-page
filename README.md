@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SecurePro - 보안 컨설팅 랜딩 페이지
 
 기업 맞춤형 보안 컨설팅과 솔루션을 제공하는 SecurePro의 랜딩 페이지입니다.
@@ -147,3 +148,7 @@ Framer Motion의 설정을 수정하여 애니메이션 속도와 효과를 조�
 ---
 
 **SecurePro** - 기업의 디지털 자산을 안전하게 보호합니다.
+=======
+# new_landing-page
+새로운 랜딩 페이지
+>>>>>>> 8a82f2e (Initial commit)

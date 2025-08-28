@@ -21,8 +21,10 @@ export const metadata: Metadata = {
     description: "ISMS, ISO27001, PCI-DSS 인증부터 EDR, DLP 솔루션까지. 기업의 보안 체계를 강화합니다.",
   },
   robots: "index, follow",
-  viewport: "width=device-width, initial-scale=1",
 };
+
+// viewport는 metadata 밖에서 별도로 export
+export const viewport = "width=device-width, initial-scale=1";
 
 export default function RootLayout({
   children,
