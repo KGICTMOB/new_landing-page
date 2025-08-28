@@ -141,11 +141,22 @@ const KGMSSection = () => {
     return mainSteps.find(step => step.id === stepId)?.color || 'from-gray-500 to-gray-600';
   };
 
-  const renderWorkflowStep = (step: any, stepIndex: number) => {
-    const isHighlighted = hoveredStep === step.parent || 
-                         (Array.isArray(step.parent) && step.parent.includes(hoveredStep)) ||
-                         hoveredStep === step.id;
+  type WorkflowStep = {
+    id: string;
+    name: string;
+    level: number;
+    parent?: string | string[];
+  };
 
+  const renderWorkflowStep = (step: WorkflowStep, stepIndex: number) => {
+    // hoveredStep이 null일 수 있으므로 안전하게 체크
+    const isHighlighted =
+      hoveredStep !== null && (
+        hoveredStep === step.id ||
+        hoveredStep === step.parent ||
+        (Array.isArray(step.parent) && step.parent.includes(hoveredStep))
+      );
+  
     return (
       <motion.div
         key={step.id}
@@ -181,14 +192,13 @@ const KGMSSection = () => {
         {/* 화살표 연결 */}
         {step.parent && (
           <div className="absolute -top-2 left-1/2 transform -translate-x-1/2">
-            <ArrowDown className={`w-4 h-4 ${
-              isHighlighted ? 'text-blue-400' : 'text-gray-500'
-            }`} />
+            <ArrowDown className={`w-4 h-4 ${isHighlighted ? 'text-blue-400' : 'text-gray-500'}`} />
           </div>
         )}
       </motion.div>
     );
   };
+  
 
   return (
     <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-800/30">
